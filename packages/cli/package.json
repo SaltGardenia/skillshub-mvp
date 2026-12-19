@@ -1,0 +1,7 @@
+{
+  "name": "@skillshub/cli",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {"skillshub": "dist/index.js"},
+  "dependencies": {"commander": "^13.1.0"}
+}

@@ -1,0 +1,21 @@
+{
+  "name": "skillshub-mvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "SkillsHub open-source CLI and hosted control-plane MVP",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -b",
+    "dev:control-plane": "tsx packages/control-plane/src/server.ts",
+    "dev:cli": "tsx packages/cli/src/index.ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "commander": "^13.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2"
+  }
+}
