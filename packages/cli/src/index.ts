@@ -34,8 +34,13 @@ async function request(path: string, init?: RequestInit) {
 const program = new Command().name('skillshub').description('Install and publish signed AI agent skills').version('0.1.0');
 
 program.command('install <skill>')
+  .description('Install a signed skill from the registry and activate it')
   .option('--workspace <id>', 'workspace id for production controls')
   .option('--dir <path>', 'destination directory', '.skillshub/skills')
+  .addHelpText('after', `
+Examples:
+  $ skillshub install agentic-awesome-skills
+  $ skillshub install knolo-core --workspace team-acme --dir ./skills`)
   .action(async (skill, options) => {
     const result = await request(`/v1/registry/skills/${encodeURIComponent(cleanName(skill))}`);
     const manifest = result.manifest as Manifest;
@@ -51,9 +56,14 @@ program.command('install <skill>')
   });
 
 program.command('publish [path]')
+  .description('Sign the README of a skill directory and publish a pending version')
   .option('--name <name>')
   .option('--version <version>')
   .option('--repository <url>')
+  .addHelpText('after', `
+Examples:
+  $ skillshub publish .
+  $ skillshub publish ./skills/my-skill --name my-skill --version 0.2.0 --repository https://github.com/me/my-skill`)
   .action(async (path = '.', options) => {
     await ensureHome();
     const source = resolve(path);
@@ -80,8 +90,13 @@ program.command('publish [path]')
   });
 
 program.command('fork <skill>')
+  .description('Copy a skill manifest into a local directory to edit and publish')
   .option('--workspace <id>', 'workspace id')
   .option('--out <path>', 'output path')
+  .addHelpText('after', `
+Examples:
+  $ skillshub fork knolo-core
+  $ skillshub fork knolo-core --out ./knolo-fork --workspace team-acme`)
   .action(async (skill, options) => {
     const result = await request(`/v1/registry/skills/${encodeURIComponent(cleanName(skill))}`);
     const target = resolve(options.out || `./${skill.replace('/', '-')}`);

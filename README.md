@@ -28,6 +28,24 @@ npm run dev:cli -- install agentic-awesome-skills
 
 El servidor MVP usa memoria para desarrollo. La migración a Postgres, OAuth/Stripe y KMS está especificada en `docs/technical-spec.md` y `db/schema.sql`.
 
+## CLI
+
+`npm run dev:cli --` ejecuta el CLI contra `REGISTRY_URL` (por defecto `http://localhost:8787`).
+
+```bash
+# instala una skill firmada del registry y la registra en el workspace
+npm run dev:cli -- install agentic-awesome-skills
+npm run dev:cli -- install knolo-core --workspace team-acme --dir ./skills
+
+# firma el README del directorio y publica una versión pendiente de aprobación
+npm run dev:cli -- publish . --name my-skill --version 0.2.0
+
+# copia el manifiesto de una skill para editarla y volver a publicarla
+npm run dev:cli -- fork knolo-core --out ./knolo-fork
+```
+
+`--help` muestra los mismos ejemplos en cada comando.
+
 ## Despliegue de un paso
 
 El `docker-compose.yml` exige explícitamente `DATABASE_URL`, `ENCRYPTION_KEY` y `STRIPE_SECRET_KEY`; no arranca como si el control plane en memoria fuera producción. Ejecuta `cp .env.example .env`, rellena los secretos con una base Postgres dedicada y ejecuta `docker compose up --build -d`.
